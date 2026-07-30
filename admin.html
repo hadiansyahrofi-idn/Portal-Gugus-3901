@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Admin KKG 3901</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .badge-count { padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: bold; color: white; margin-right: 5px; display: inline-block; margin-bottom: 5px; }
+        .detail-row { font-size: 13px; color: #34495e; margin-bottom: 3px; }
+        .doc-link { display: inline-block; background: #e0e0e0; padding: 4px 8px; border-radius: 5px; font-size: 11px; text-decoration: none; color: #2c3e50; font-weight: bold; margin-right: 5px; margin-top: 5px; }
+        .doc-link:hover { background: #bdc3c7; }
+    </style>
+</head>
+<body class="dashboard-body" style="background: #ecf0f1;">
+
+    <!-- MODAL EDIT DATA GTK -->
+    <div id="editModal" class="modal-overlay hidden">
+        <div class="glass-card" style="width: 90%; max-width: 600px; background: white; padding: 30px; max-height: 90vh; overflow-y: auto;">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 15px;">
+                <h3 style="color: #2c3e50;"><i class="fas fa-user-edit"></i> Edit Data GTK</h3>
+                <button onclick="tutupEdit()" style="background:none; border:none; font-size:20px; cursor:pointer; color:#e74c3c;">&times;</button>
+            </div>
+            <form id="formEditGtk">
+                <input type="hidden" name="action" value="edit_gtk">
+                <input type="hidden" name="nipLama" id="editNipLama">
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="input-group" style="margin-bottom:0;"><label>Nama Lengkap</label><input type="text" name="namaLengkap" id="edNama" required class="glass-select" style="background:#f9f9f9;"></div>
+                    <div class="input-group" style="margin-bottom:0;"><label>NIP / NIK</label><input type="number" name="nip" id="edNip" required class="glass-select" style="background:#f9f9f9;"></div>
+                    
+                    <div class="input-group" style="margin-bottom:0;"><label>Asal Sekolah</label>
+                        <select name="asalSekolah" id="edSekolah" class="glass-select" required style="background:#f9f9f9;">
+                            <option value="SD NEGERI LEUWISADENG">SD NEGERI LEUWISADENG</option>
+                            <option value="SD NEGERI PERINTIS">SD NEGERI PERINTIS</option>
+                            <option value="SD NEGERI ARGAPURI">SD NEGERI ARGAPURI</option>
+                            <option value="SD NEGERI LEGOK DADAP">SD NEGERI LEGOK DADAP</option>
+                            <option value="SD NEGERI PAMUNGGUAN">SD NEGERI PAMUNGGUAN</option>
+                            <option value="SD NEGERI SUKAMAHI">SD NEGERI SUKAMAHI</option>
+                            <option value="SD NEGERI SINDANGWANGI">SD NEGERI SINDANGWANGI</option>
+                            <option value="SD NEGERI KALIPASIR">SD NEGERI KALIPASIR</option>
+                        </select>
+                    </div>
+                    <div class="input-group" style="margin-bottom:0;"><label>NPSN Sekolah</label><input type="number" name="npsn" id="edNpsn" required class="glass-select" style="background:#f9f9f9;"></div>
+                    
+                    <div class="input-group" style="margin-bottom:0;"><label>Status Kepegawaian</label>
+                        <select name="status" id="edStatus" class="glass-select" style="background:#f9f9f9;">
+                            <option value="PNS">PNS</option><option value="PPPK">PPPK</option><option value="PPPK PW">PPPK PW</option><option value="Tenaga Honorer">Tenaga Honorer</option>
+                        </select>
+                    </div>
+                    <div class="input-group" style="margin-bottom:0;"><label>Jabatan</label>
+                        <select name="jabatan" id="edJabatan" class="glass-select" style="background:#f9f9f9;">
+                            <option value="Kepala Sekolah">Kepala Sekolah</option><option value="Guru Kelas">Guru Kelas</option><option value="Guru Mata Pelajaran">Guru Mata Pelajaran</option><option value="Tenaga Kependidikan">Tenaga Kependidikan</option>
+                        </select>
+                    </div>
+                    
+                    <div class="input-group" style="margin-bottom:0;"><label>Jenis Kelamin</label>
+                        <select name="jenisKelamin" id="edJK" class="glass-select" style="background:#f9f9f9;">
+                            <option value="Laki-laki">Laki-laki</option><option value="Perempuan">Perempuan</option>
+                        </select>
+                    </div>
+                    <div class="input-group" style="margin-bottom:0;"><label>No WhatsApp</label><input type="number" name="whatsapp" id="edWa" class="glass-select" style="background:#f9f9f9;"></div>
+                    
+                    <div class="input-group" style="margin-bottom:0;"><label>Kelas Diampu (Bila Ada)</label><input type="text" name="kelas" id="edKelas" class="glass-select" style="background:#f9f9f9;"></div>
+                    <div class="input-group" style="margin-bottom:0;"><label>Mapel (Bila Ada)</label><input type="text" name="mapel" id="edMapel" class="glass-select" style="background:#f9f9f9;"></div>
+                </div>
+                
+                <button type="submit" id="btnSimpanEdit" class="btn-primary" style="margin-top: 20px; width: 100%;">Simpan Perubahan</button>
+                <p id="editStatus" style="text-align:center; font-size:13px; margin-top:10px;"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- DASHBOARD ADMIN LAYOUT -->
+    <div id="adminDashboard" class="dashboard-layout" style="flex-direction: column;">
+        <nav class="glass-topbar" style="background: #2c3e50; color: white;">
+            <h2>🛠️ Control Panel KKG 3901</h2>
+            <button onclick="logoutAdmin()" class="btn-logout" style="background: #34495e;">Keluar</button>
+        </nav>
+        
+        <div style="padding: 20px; display: flex; gap: 20px; overflow: hidden; height: 100%;">
+            
+            <div class="glass-sidebar" style="width: 250px; background: white; border-radius: 12px; height: 100%;">
+                <ul class="sidebar-menu">
+                    <li class="menu-item active" onclick="switchAdminTab('tab-gtk', this)"><i class="fas fa-users"></i> Data Induk GTK</li>
+                    <li class="menu-item" onclick="switchAdminTab('tab-progress', this)"><i class="fas fa-chart-line"></i> Progress Belajar</li>
+                </ul>
+            </div>
+
+            <div class="glass-main-content" style="background: white; border-radius: 12px; padding: 20px;">
+                
+                <div id="tab-gtk">
+                    <h2 class="section-title">📊 Data Induk & Rekapitulasi GTK</h2>
+                    <div id="adminGtkData">Memuat data dari server...</div>
+                </div>
+
+                <div id="tab-progress" class="hidden">
+                    <h2 class="section-title">✅ Pantauan Progress Pengumpulan Tugas</h2>
+                    <p style="font-size: 13px; margin-bottom: 15px;">Klik Dokumen untuk melihat PDF langsung di Google Drive atau kirim rekap ke Kepala Sekolah via WA.</p>
+                    <div id="adminProgressData">Memuat data dari server...</div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // !!! TEMPELKAN KEDUA URL APPS SCRIPT ANDA DI SINI !!!
+        const URL_API_GTK = 'https://script.google.com/macros/s/AKfycbwHStLzEUesiMULF-Qa8aylJHAFtobg1roxEzFCPFFxGzV8J1DRfxtt1tN0Vg4l1TkvxQ/exec'; 
+        const URL_API_TUGAS = 'https://script.google.com/macros/s/AKfycbxD1dFBTq9Iwmfv9itN1Ib1yNBvNf8AK2O9JLEtNo3RfhqAmZ5CbTU561J7m3rT_gvSCQ/exec';
+
+        let allGTKData = [];
+        let allProgressData = [];
+
+        // --- SISTEM KEAMANAN HALAMAN ADMIN ---
+        // Jika tidak ada sesi login, tendang kembali ke index!
+        if(sessionStorage.getItem('adminLoggedIn') !== 'true') {
+            alert('Akses Ditolak! Silakan login melalui halaman utama.');
+            window.location.href = 'index.html';
+        }
+
+        // Karena sudah login, langsung ambil data saat halaman dimuat
+        fetchAdminData();
+
+        // Fungsi Logout Admin
+        function logoutAdmin() {
+            sessionStorage.removeItem('adminLoggedIn');
+            window.location.href = 'index.html';
+        }
+        
+        // (HAPUS fungsi loginAdmin() yang lama di sini, karena sudah dipindah ke script.js)
+
+        function switchAdminTab(tabId, el) {
+            document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
+            el.classList.add('active');
+            document.getElementById('tab-gtk').classList.add('hidden');
+            document.getElementById('tab-progress').classList.add('hidden');
+            document.getElementById(tabId).classList.remove('hidden');
+        }
+
+        async function fetchAdminData() {
+            try {
+                document.getElementById('adminGtkData').innerHTML = "Mengambil data GTK dari server...";
+                document.getElementById('adminProgressData').innerHTML = "Mengambil progress belajar dari server...";
+
+                const [resGTK, resTugas] = await Promise.all([fetch(URL_API_GTK), fetch(URL_API_TUGAS)]);
+                const jsonGTK = await resGTK.json();
+                const jsonTugas = await resTugas.json();
+                
+                allGTKData = jsonGTK.data || [];
+                allProgressData = jsonTugas.data || [];
+
+                renderDataGTK();
+                renderProgressData();
+            } catch (error) {
+                alert("Gagal memuat data. Silakan refresh halaman.");
+            }
+        }
+
+        // ==========================================
+        // RENDER DATA GTK (REKAP JUMLAH + DATA LENGKAP)
+        // ==========================================
+        function renderDataGTK() {
+            const container = document.getElementById('adminGtkData');
+            if (allGTKData.length === 0) { container.innerHTML = "Belum ada data."; return; }
+
+            const grouped = allGTKData.reduce((acc, obj) => {
+                let sekolah = getKolom(obj, 'asal sekolah') || 'Sekolah Lain';
+                if (!acc[sekolah]) acc[sekolah] = [];
+                acc[sekolah].push(obj);
+                return acc;
+            }, {});
+
+            let html = '';
+            for (let sekolah in grouped) {
+                let gtkList = grouped[sekolah];
+                
+                // Hitung Statistik
+                let pns = 0, pppk = 0, pppkpw = 0, honorer = 0;
+                gtkList.forEach(g => {
+                    let st = getKolom(g, 'status').toUpperCase();
+                    if(st === 'PNS') pns++;
+                    else if(st === 'PPPK') pppk++;
+                    else if(st.includes('PPPK PW')) pppkpw++;
+                    else honorer++;
+                });
+
+                html += `<div style="margin-bottom: 25px; border: 1px solid #ddd; border-radius: 8px; overflow:hidden;">
+                            <div style="background: #f4f6f7; padding: 15px; border-bottom: 1px solid #ddd;">
+                                <h3 style="margin-bottom: 10px; color: #2980b9;">🏢 ${sekolah}</h3>
+                                <div>
+                                    <span class="badge-count" style="background:#2c3e50;">Total GTK: ${gtkList.length}</span>
+                                    <span class="badge-count" style="background:#27ae60;">PNS: ${pns}</span>
+                                    <span class="badge-count" style="background:#2980b9;">PPPK: ${pppk}</span>
+                                    <span class="badge-count" style="background:#8e44ad;">PPPK PW: ${pppkpw}</span>
+                                    <span class="badge-count" style="background:#e67e22;">Honorer: ${honorer}</span>
+                                </div>
+                            </div>
+                            <div style="padding: 0 15px;">`;
+                
+                gtkList.forEach((gtk, index) => {
+                    let nip = getKolom(gtk, 'nip') || getKolom(gtk, 'nik');
+                    let wa = getKolom(gtk, 'whatsapp');
+                    let waLink = wa ? (wa.startsWith('0') ? '62' + wa.substring(1) : wa) : '';
+
+                    html += `<div style="padding: 15px 0; border-bottom: 1px dashed #eee; display:flex; justify-content:space-between; align-items:center;">
+                                <div style="flex:1;">
+                                    <div style="font-size:15px; color:#2c3e50; font-weight:bold; margin-bottom:5px;">${index+1}. ${getKolom(gtk, 'nama')}</div>
+                                    <div class="detail-row">NIP/NIK: <strong>${nip}</strong> | L/P: ${getKolom(gtk, 'jenis kelamin')}</div>
+                                    <div class="detail-row">Jabatan: ${getKolom(gtk, 'jabatan')} | Status: ${getKolom(gtk, 'status')}</div>
+                                    <div class="detail-row">Kelas: ${getKolom(gtk, 'kelas')} | Mapel: ${getKolom(gtk, 'mata pelajaran')}</div>
+                                </div>
+                                <div style="display:flex; flex-direction:column; gap:5px;">
+                                    <button onclick="bukaEdit('${nip}')" class="btn-materi" style="background:#f39c12; border:none; cursor:pointer;"><i class="fas fa-edit"></i> Edit</button>
+                                    ${wa ? `<a href="https://wa.me/${waLink}" target="_blank" class="btn-materi" style="background:#27ae60; text-align:center;"><i class="fab fa-whatsapp"></i> Chat</a>` : ''}
+                                </div>
+                             </div>`;
+                });
+                html += `</div></div>`;
+            }
+            container.innerHTML = html;
+        }
+
+        // ==========================================
+        // RENDER DATA PROGRESS BELAJAR
+        // ==========================================
+        function renderProgressData() {
+            const container = document.getElementById('adminProgressData');
+            if (allProgressData.length === 0) { container.innerHTML = "<p>Belum ada GTK yang mengumpulkan tugas.</p>"; return; }
+            
+            let sekolahUnik = [...new Set(allGTKData.map(item => getKolom(item, 'asal sekolah')))].filter(Boolean);
+            
+            let html = '';
+            sekolahUnik.forEach(sekolah => {
+                let tugasSekolahIni = allProgressData.filter(t => getKolom(t, 'asal sekolah') === sekolah);
+                if(tugasSekolahIni.length === 0) return; // Skip jika belum ada yang mengumpulkan
+
+                html += `<div style="margin-bottom: 20px; border: 1px solid #ccc; border-radius: 8px; padding: 15px; background: #fff;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 10px;">
+                                <h3 style="color: #8e44ad;">🏢 ${sekolah} (${tugasSekolahIni.length} GTK Selesai)</h3>
+                                <button onclick="buatLaporanWA('${sekolah}')" class="btn-materi" style="background:#2980b9; border:none; cursor:pointer;"><i class="fab fa-whatsapp"></i> Lapor Kepsek</button>
+                            </div>
+                            <hr style="border:0; border-top:1px solid #eee; margin-bottom:15px;">`;
+                
+                tugasSekolahIni.forEach((tugas, idx) => {
+                    html += `<div style="margin-bottom:15px; padding-bottom:10px; border-bottom:1px dashed #eee;">
+                                <div style="font-weight:bold; font-size:14px;">${idx+1}. ${getKolom(tugas, 'nama')}</div>
+                                <div style="font-size:12px; color:#7f8c8d; margin-bottom:5px;">Fase ${getKolom(tugas, 'fase')} - Kls ${getKolom(tugas, 'kelas')} - ${getKolom(tugas, 'mata pelajaran')}</div>
+                                <div>
+                                    <a href="${getKolom(tugas, 'link analisis cp')}" target="_blank" class="doc-link"><i class="fas fa-file-pdf"></i> CP</a>
+                                    <a href="${getKolom(tugas, 'link atp')}" target="_blank" class="doc-link"><i class="fas fa-file-pdf"></i> ATP</a>
+                                    <a href="${getKolom(tugas, 'link kktp')}" target="_blank" class="doc-link"><i class="fas fa-file-pdf"></i> KKTP</a>
+                                    <a href="${getKolom(tugas, 'link prota')}" target="_blank" class="doc-link"><i class="fas fa-file-pdf"></i> Prota</a>
+                                    <a href="${getKolom(tugas, 'link promes')}" target="_blank" class="doc-link"><i class="fas fa-file-pdf"></i> Promes</a>
+                                </div>
+                             </div>`;
+                });
+                html += `</div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        // ==========================================
+        // FUNGSI EDIT DATA & POPUP MODAL
+        // ==========================================
+        function bukaEdit(nip) {
+            const gtk = allGTKData.find(item => (getKolom(item, 'nip') || getKolom(item, 'nik')) === nip);
+            if(!gtk) return;
+
+            document.getElementById('editNipLama').value = nip; // Kunci rahasia untuk pencarian di database
+            document.getElementById('edNama').value = getKolom(gtk, 'nama');
+            document.getElementById('edNip').value = nip;
+            document.getElementById('edSekolah').value = getKolom(gtk, 'asal sekolah');
+            document.getElementById('edNpsn').value = getKolom(gtk, 'npsn');
+            document.getElementById('edStatus').value = getKolom(gtk, 'status');
+            document.getElementById('edJabatan').value = getKolom(gtk, 'jabatan');
+            document.getElementById('edJK').value = getKolom(gtk, 'jenis kelamin');
+            document.getElementById('edWa').value = getKolom(gtk, 'whatsapp').replace(/^0+/, '0'); // Normalisasi no WA
+            document.getElementById('edKelas').value = getKolom(gtk, 'kelas') === '-' ? '' : getKolom(gtk, 'kelas');
+            document.getElementById('edMapel').value = getKolom(gtk, 'mata pelajaran') === '-' ? '' : getKolom(gtk, 'mata pelajaran');
+
+            document.getElementById('editModal').classList.remove('hidden');
+        }
+
+        function tutupEdit() {
+            document.getElementById('editModal').classList.add('hidden');
+        }
+
+        document.getElementById('formEditGtk').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btnSimpanEdit');
+            const sts = document.getElementById('editStatus');
+            btn.innerText = "Menyimpan ke Database..."; btn.disabled = true;
+
+            const formData = new FormData(this);
+
+            fetch(URL_API_GTK, {
+                method: 'POST',
+                mode: 'no-cors',
+                body: new URLSearchParams(formData)
+            }).then(() => {
+                sts.innerText = "✅ Perubahan berhasil disimpan! Memuat ulang data...";
+                sts.style.color = "green";
+                setTimeout(() => { location.reload(); }, 2000); // Otomatis refresh halaman
+            }).catch(() => {
+                sts.innerText = "❌ Gagal menyimpan. Cek koneksi Anda.";
+                sts.style.color = "red";
+                btn.innerText = "Simpan Perubahan"; btn.disabled = false;
+            });
+        });
+
+        // ==========================================
+        // FUNGSI LAPORAN KEPALA SEKOLAH
+        // ==========================================
+        function buatLaporanWA(namaSekolah) {
+            let tugasSekolahIni = allProgressData.filter(t => getKolom(t, 'asal sekolah') === namaSekolah);
+            let textWA = `*LAPORAN PROGRESS PELATIHAN KKG 3901*%0A%0AYth. Bapak/Ibu Kepala Sekolah *${namaSekolah}*,%0ABerikut adalah rekapitulasi pengumpulan tugas dari Guru di sekolah Bapak/Ibu:%0A%0A`;
+            
+            tugasSekolahIni.forEach((t, idx) => {
+                textWA += `${idx+1}. *${getKolom(t, 'nama')}* (Fase ${getKolom(t, 'fase')}) : ✅ *SELESAI*%0A`;
+            });
+            textWA += `%0AMohon periksa dan arahkan GTK yang belum mengumpulkan.%0ATerima Kasih.%0A- Admin KKG 3901`;
+            window.open(`https://wa.me/?text=${textWA}`, '_blank');
+        }
+
+        // ==========================================
+        // FUNGSI HELPER 
+        // ==========================================
+        function getKolom(obj, kataKunci) {
+            if(!obj) return '';
+            const key = Object.keys(obj).find(k => k.toLowerCase().includes(kataKunci.toLowerCase()));
+            return key ? obj[key].replace(/'/g, '') : '';
+        }
+    </script>
+</body>
+</html>

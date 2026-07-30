@@ -1,0 +1,610 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    /* Tema Cerah Modern dengan Gradient Pastel */
+    background: #e0c3fc;
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(142, 197, 252, 1) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(224, 195, 252, 1) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(187, 222, 251, 1) 0px, transparent 50%),
+        radial-gradient(at 0% 100%, rgba(243, 229, 245, 1) 0px, transparent 50%);
+    background-attachment: fixed;
+}
+
+.glass-container {
+    width: 100%;
+    max-width: 1000px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* Base Glassmorphism Effect */
+.glass-header, .glass-card {
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+}
+
+.glass-header {
+    display: flex;
+    align-items: center;
+    padding: 20px 30px;
+    gap: 20px;
+}
+
+.logo {
+    width: 80px;
+    height: auto;
+    filter: drop-shadow(0px 4px 4px rgba(0,0,0,0.1));
+}
+
+.title-wrapper h1 {
+    color: #2c3e50;
+    font-size: 26px;
+    font-weight: 600;
+}
+
+.title-wrapper p {
+    color: #475b6f;
+    font-size: 15px;
+}
+
+.main-content {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.glass-card {
+    flex: 1;
+    min-width: 320px;
+    padding: 30px;
+}
+
+h2 {
+    color: #2c3e50;
+    margin-bottom: 25px;
+    font-size: 20px;
+    text-align: center;
+    position: relative;
+}
+
+.input-group {
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #34495e;
+    margin-bottom: 8px;
+}
+
+.input-group input {
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.5);
+    font-size: 14px;
+    color: #333;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.input-group input:focus {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: #3498db;
+    box-shadow: 0 0 10px rgba(52, 152, 219, 0.2);
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    box-shadow: 0 4px 15px rgba(118, 75, 162, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(118, 75, 162, 0.4);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    box-shadow: 0 4px 15px rgba(79, 172, 254, 0.3);
+}
+
+.btn-secondary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(79, 172, 254, 0.4);
+}
+
+.link-container {
+    margin-top: 25px;
+    text-align: center;
+}
+
+.glass-link {
+    display: inline-block;
+    padding: 12px 20px;
+    background: rgba(255, 255, 255, 0.6);
+    color: #2c3e50;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.8);
+    transition: all 0.3s ease;
+}
+
+.glass-link:hover {
+    background: rgba(255, 255, 255, 0.9);
+    color: #667eea;
+}
+
+/* Hasil Pencarian */
+.results-container {
+    margin-top: 20px;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 15px;
+    padding: 15px;
+    max-height: 280px;
+    overflow-y: auto;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.results-container.hidden {
+    display: none;
+}
+
+.result-item {
+    background: rgba(255, 255, 255, 0.5);
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    border: 1px solid rgba(255,255,255,0.6);
+}
+
+.result-item:last-child {
+    margin-bottom: 0;
+}
+
+.result-item p {
+    font-size: 13px;
+    color: #34495e;
+    margin-bottom: 4px;
+}
+
+.result-item p strong {
+    color: #2c3e50;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(0,0,0,0.2);
+    border-radius: 10px;
+}
+
+/* TAHAP 3 - Tambahan untuk Halaman Form */
+
+.info-box {
+    margin-top: 10px;
+    background: rgba(255, 255, 255, 0.4);
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 13px;
+    color: #2c3e50;
+    border-left: 4px solid #3498db;
+    text-align: left;
+}
+
+.radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    background: rgba(255, 255, 255, 0.3);
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.radio-group label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+    cursor: pointer;
+}
+
+.glass-select {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.5);
+    font-size: 14px;
+    color: #333;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.glass-select:focus {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: #3498db;
+}
+
+/* Hilangkan panah spinner bawaan browser pada input nomor */
+input[type="number"]::-webkit-inner-spin-button, 
+input[type="number"]::-webkit-outer-spin-button { 
+    -webkit-appearance: none; 
+    margin: 0; 
+}
+input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+/* Class pembantu untuk menyembunyikan elemen */
+.hidden {
+    display: none;
+}
+
+/* =========================================
+   STYLING KHUSUS DASHBOARD (FULL & FIXED)
+========================================= */
+
+/* Mengunci Layar agar tidak ikut scroll */
+.dashboard-body {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden; 
+    
+    /* TAMBAHAN KUNCI UNTUK MEMPERBAIKI POSISI BERGESER */
+    justify-content: flex-start !important;
+    align-items: stretch !important;
+}
+
+/* --- TOPBAR --- */
+.glass-topbar {
+    width: 100%;
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.8);
+    display: flex;
+    justify-content: space-between; /* Membuat isi menyebar ke kiri dan kanan */
+    align-items: center;
+    padding: 10px 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    z-index: 20;
+}
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.topbar-logo {
+    width: 45px;
+    height: auto;
+    object-fit: contain;
+}
+.topbar-left h2 {
+    margin: 0;
+    font-size: 18px;
+    color: #2c3e50;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.user-info {
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+}
+.user-name {
+    font-weight: 600;
+    color: #2c3e50;
+    font-size: 14px;
+}
+.user-school {
+    font-size: 12px;
+    color: #34495e;
+}
+.btn-logout {
+    width: auto;
+    padding: 8px 15px;
+    background: rgba(231, 76, 60, 0.8);
+    color: white;
+    font-size: 13px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+}
+.btn-logout:hover {
+    background: rgba(192, 57, 43, 1);
+}
+
+/* --- LAYOUT TENGAH (SIDEBAR & KONTEN) --- */
+.dashboard-layout {
+    display: flex;
+    flex: 1; /* Mengisi sisa ruang tinggi layar */
+    overflow: hidden; /* Mencegah konten luber */
+    position: relative;
+}
+
+/* --- SIDEBAR --- */
+.glass-sidebar {
+    width: 250px;
+    min-width: 250px; /* Tambahkan ini agar tidak menyusut */
+    flex-shrink: 0;
+    overflow-y: auto; /* Scroll khusus sidebar jika menu banyak */
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(10px);
+    border-right: 1px solid rgba(255, 255, 255, 0.6);
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-menu {
+    list-style: none;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+}
+.menu-item {
+    padding: 15px 25px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    color: #2c3e50;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-left: 4px solid transparent;
+}
+.menu-item:hover {
+    background: rgba(255, 255, 255, 0.6);
+}
+.menu-item.active {
+    background: rgba(255, 255, 255, 0.8);
+    border-left: 4px solid #3498db;
+    color: #3498db;
+}
+
+/* --- AREA KONTEN UTAMA --- */
+.glass-main-content {
+    flex: 1;
+    overflow-y: auto; /* Scroll khusus untuk area tengah (materi/tugas) */
+    padding: 30px;
+    scroll-behavior: smooth;
+}
+.section-title {
+    text-align: left;
+    margin-bottom: 20px;
+    font-size: 22px;
+    border-bottom: 2px solid rgba(255,255,255,0.6);
+    padding-bottom: 10px;
+    color: #2c3e50;
+}
+
+/* Kartu Pelatihan */
+.training-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.training-item {
+    display: flex;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.8);
+    transition: transform 0.2s;
+}
+.training-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+.training-img {
+    width: 180px; /* Ukuran gambar difiksasi agar tidak membesar */
+    height: auto;
+    object-fit: cover;
+    background: #bdc3c7;
+}
+.training-info {
+    padding: 15px 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.training-info h3 {
+    font-size: 16px;
+    color: #2c3e50;
+    margin-bottom: 5px;
+}
+.training-info p {
+    font-size: 13px;
+    color: #34495e;
+    margin-bottom: 15px;
+}
+.btn-learn {
+    align-self: flex-start;
+    padding: 8px 15px;
+    background: #3498db;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.btn-learn:hover {
+    background: #2980b9;
+}
+
+/* --- HALAMAN DETAIL BELAJAR & TUGAS --- */
+.learning-module {
+    background: rgba(255,255,255,0.7);
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255,255,255,0.9);
+}
+.learning-module h4 { color: #2c3e50; margin-bottom: 10px; border-bottom: 2px solid #ccc; padding-bottom: 5px; }
+.learning-module p { font-size: 14px; color: #34495e; margin-bottom: 10px; }
+.module-buttons { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 15px;}
+.btn-materi { padding: 8px 15px; background: #2c3e50; color: white; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: 600;}
+.btn-materi:hover { background: #1a252f; }
+.btn-ai { padding: 8px 15px; background: #8e44ad; color: white; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: 600;}
+
+/* --- FOOTER --- */
+.glass-footer {
+    width: 100%;
+    flex-shrink: 0;
+    text-align: center;
+    padding: 12px 20px;
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255, 255, 255, 0.6);
+    font-size: 12px;
+    color: #2c3e50;
+    z-index: 20;
+}
+
+/* --- RESPONSIVE MOBILE (HP) --- */
+@media (max-width: 768px) {
+    .dashboard-layout {
+        flex-direction: column;
+    }
+    .glass-sidebar {
+        width: 100%;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid rgba(255,255,255,0.6);
+        display: flex;
+        overflow-x: auto;
+    }
+    .sidebar-menu {
+        display: flex;
+        flex-direction: row;
+    }
+    .menu-item {
+        white-space: nowrap;
+        border-left: none;
+        border-bottom: 4px solid transparent;
+    }
+    .menu-item.active {
+        border-left: none;
+        border-bottom: 4px solid #3498db;
+    }
+    .topbar-right {
+        gap: 10px;
+    }
+    .user-info { display: none; } /* Sembunyikan nama di layar sempit */
+    
+    /* Perbaikan Kartu Pelatihan di HP */
+    .training-item { flex-direction: column; }
+    .training-img { width: 100%; height: 160px; }
+}
+
+/* --- MODAL VIDEO POPUP --- */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+.modal-overlay.hidden {
+    display: none;
+}
+.modal-content {
+    background: #fff;
+    padding: 10px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 800px; /* Lebar maksimal video */
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+.close-modal {
+    position: absolute;
+    top: -15px;
+    right: -15px;
+    background: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.close-modal:hover { background: #c0392b; }
+.video-container {
+    position: relative;
+    padding-bottom: 56.25%; /* Rasio 16:9 Youtube */
+    height: 0;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #000;
+}
+.video-container iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+}

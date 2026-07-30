@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard KKG 3901 Leuwisadeng</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Icon tambahan untuk menu -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-body">
+
+    <!-- TOP BAR -->
+    <nav class="glass-topbar">
+        <div class="topbar-left">
+            <img src="logo.png" alt="Logo" class="topbar-logo" style="width: 45px; height: auto; object-fit: contain;">
+            <h2>Portal KKG 3901</h2>
+        </div>
+        <div class="topbar-right">
+            <div class="user-info">
+                <span id="userNama" class="user-name">Memuat Nama...</span>
+                <span id="userSekolah" class="user-school">Memuat Sekolah...</span>
+            </div>
+            <button id="btnLogout" class="btn-logout"><i class="fas fa-sign-out-alt"></i> Keluar</button>
+        </div>
+    </nav>
+
+    <div class="dashboard-layout">
+        <!-- SIDE BAR -->
+        <aside class="glass-sidebar">
+            <ul class="sidebar-menu">
+                <li class="menu-item active" data-target="section-belajar">
+                    <i class="fas fa-book-open"></i> Menu Belajar
+                </li>
+                <li class="menu-item" data-target="section-profil">
+                    <i class="fas fa-user-circle"></i> Data GTK (Profil)
+                </li>
+                <li class="menu-item" data-target="section-rekan">
+                    <i class="fas fa-users"></i> Data Rekan
+                </li>
+            </ul>
+        </aside>
+
+        <!-- AREA UTAMA -->
+        <main class="glass-main-content">
+            
+            <!-- SECTION: MENU BELAJAR (Default) -->
+<!-- SECTION: MENU BELAJAR (Default) -->
+            <section id="section-belajar" class="content-section">
+                
+                <!-- VIEW 1: DAFTAR PELATIHAN -->
+                <div id="view-daftar-pelatihan">
+                    <h2 class="section-title">🎓 Daftar Pelatihan Tersedia</h2>
+                    <div class="training-list" id="trainingList">
+                        <!-- Kartu Pelatihan -->
+                        <div class="training-item">
+                            <img src="belajar1.png" alt="Cover Pelatihan" class="training-img">
+                            <div class="training-info">
+                                <h3>Workshop Analisis Capaian Pembelajaran</h3>
+                                <p>Pelatihan merumuskan Tujuan Pembelajaran, ATP, KKTP, Prota, dan Promes menggunakan bantuan AI Agent.</p>
+                                <button class="btn-learn" onclick="bukaPelatihan('workshop-cp')">Mulai Belajar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIEW 2: DETAIL PELATIHAN (Awalnya Disembunyikan) -->
+                <div id="view-detail-pelatihan" class="hidden">
+                    <button class="btn-secondary" style="width:auto; margin-bottom:15px;" onclick="tutupPelatihan()">⬅ Kembali ke Daftar</button>
+                    
+                    <h2 class="section-title">Workshop Analisis Capaian Pembelajaran</h2>
+                    
+                    <!-- Area Materi (Tahap 1) -->
+                    <div class="learning-module">
+                        <h4>Tahap 1: Eksplorasi Materi & Praktik</h4>
+                        <p>Simak dokumen resmi Capaian Pembelajaran terbaru, materi video, dan presentasi berikut. Setelah memahaminya, praktikkan analisis CP menggunakan AI Agent Gemini yang telah disediakan.</p>
+                        <div class="module-buttons">
+                            <!-- Tombol Dokumen CP -->
+                            <a href="https://drive.google.com/drive/folders/1wtu-yuDBGifA9tso1ZWl2_hUGoMwFtj5?usp=sharing" target="_blank" class="btn-materi" style="background: #27ae60;"><i class="fas fa-book"></i> Dokumen CP (BSKAP No. 46 Th 2025)</a>
+                            
+                            <!-- PERBAIKAN TOMBOL VIDEO: Ditambahkan "width: auto;" agar tidak memanjang -->
+                            <button onclick="bukaVideo('https://drive.google.com/file/d/1F60LcA8I-4MM_BFkAZH-t9qlnpKnheJn/preview')" class="btn-materi" style="border:none; cursor:pointer; width: auto; font-family: inherit;"><i class="fas fa-video"></i> Nonton Video 1</button>
+                            
+                            <!-- Tombol PPT dan AI Agent -->
+                            <a href="https://drive.google.com/file/d/18VvFC7_OxLLztXHKB-jtitoikFu1NzqI/view?usp=drive_link" target="_blank" class="btn-materi"><i class="fas fa-file-powerpoint"></i> Unduh Presentasi</a>
+                            <a href="https://gemini.google.com/gem/1X30v-yJrgYEwBslK3LEFHXpceLZ5bw0l?usp=sharing" target="_blank" class="btn-ai"><i class="fas fa-robot"></i> Buka AI Agent - CP Analyst</a>
+                        </div>
+                    </div>
+
+                    <!-- Area Pengumpulan Tugas (Tahap 2) -->
+                    <div class="learning-module">
+                        <h4>Tahap 2: Pengumpulan Tugas Akhir</h4>
+                        <!-- Perubahan Redaksi Teks -->
+                        <p>Silakan unggah kelima dokumen administrasi Anda dalam format <strong>PDF</strong> pada form di bawah ini. Pastikan Anda memilih Fase dan Mata Pelajaran yang sesuai dengan dokumen yang dikerjakan.</p>
+                        
+                        <form id="formTugas">
+                            <!-- Input tersembunyi identitas -->
+                            <input type="hidden" name="namaGTK" id="tugasNamaGTK">
+                            <input type="hidden" name="nipGTK" id="tugasNipGTK">
+                            <input type="hidden" name="asalSekolah" id="tugasAsalSekolah">
+
+                            <!-- TAMBAHAN: Input Fase, Kelas, dan Mata Pelajaran -->
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 15px;">
+                                <div class="input-group" style="flex: 1; min-width: 150px; margin-bottom: 0;">
+                                    <label>Fase</label>
+                                    <select id="tugasFase" class="glass-select" required style="background: rgba(255,255,255,0.8);">
+                                        <option value="">-- Pilih Fase --</option>
+                                        <option value="Fase A">Fase A</option>
+                                        <option value="Fase B">Fase B</option>
+                                        <option value="Fase C">Fase C</option>
+                                    </select>
+                                </div>
+                                <div class="input-group" style="flex: 1; min-width: 120px; margin-bottom: 0;">
+                                    <label>Kelas</label>
+                                    <select id="tugasKelas" class="glass-select" required style="background: rgba(255,255,255,0.8);">
+                                        <option value="">-- Pilih Fase Dulu --</option>
+                                        <!-- Opsi kelas akan dimunculkan otomatis oleh JavaScript -->
+                                    </select>
+                                </div>
+                                <div class="input-group" style="flex: 2; min-width: 200px; margin-bottom: 0;">
+                                    <label>Mata Pelajaran</label>
+                                    <input type="text" id="tugasMapel" placeholder="Contoh: Guru Kelas, Matematika..." required style="background: rgba(255,255,255,0.8);">
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label>a. Unggah Analisis Capaian Pembelajaran (PDF)</label>
+                                <input type="file" id="fileCP" accept="application/pdf" required>
+                            </div>
+                            <div class="input-group">
+                                <label>b. Unggah Alur Tujuan Pembelajaran / ATP (PDF)</label>
+                                <input type="file" id="fileATP" accept="application/pdf" required>
+                            </div>
+                            <!-- (Lanjutkan sampai Promes persis seperti kode Anda sebelumnya) -->
+                            <div class="input-group">
+                                <label>c. Unggah Kriteria Ketercapaian / KKTP (PDF)</label>
+                                <input type="file" id="fileKKTP" accept="application/pdf" required>
+                            </div>
+                            <div class="input-group">
+                                <label>d. Unggah Program Tahunan / Prota (PDF)</label>
+                                <input type="file" id="fileProta" accept="application/pdf" required>
+                            </div>
+                            <div class="input-group">
+                                <label>e. Unggah Program Semester / Promes (PDF)</label>
+                                <input type="file" id="filePromes" accept="application/pdf" required>
+                            </div>
+                            
+                            <button type="submit" class="btn-primary" id="btnSubmitTugas">Unggah & Kirim Tugas Akhir</button>
+                            <div id="statusTugas" style="margin-top: 15px; text-align: center; font-weight: 600;"></div>
+                        </form>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- SECTION: DATA PROFIL (Diri Sendiri) -->
+            <section id="section-profil" class="content-section hidden">
+                <h2 class="section-title">👤 Profil Data GTK</h2>
+                <div class="glass-card" id="profilData">
+                    <!-- Profil akan diisi oleh JS -->
+                </div>
+            </section>
+
+            <!-- SECTION: DATA REKAN (Satu Sekolah) -->
+            <section id="section-rekan" class="content-section hidden">
+                <h2 class="section-title">👥 Data Rekan Se-Sekolah</h2>
+                <div id="rekanContainer">
+                    <p style="text-align:center; color:#34495e;">Sedang memuat data rekan...</p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="glass-footer">
+        <p>&copy; 2026 Portal Kelompok Kerja Guru (KKG) Gugus 3901 Kecamatan Leuwisadeng, Kabupaten Bogor.</p>
+        <p style="font-size: 11px; margin-top: 4px; opacity: 0.8;">Platform ini dikembangkan untuk memfasilitasi manajemen data dan peningkatan kompetensi GTK secara terpadu dan modern.</p>
+    </footer>
+
+    <!-- MODAL VIDEO POP-UP -->
+    <div id="videoModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <button class="close-modal" onclick="tutupVideo()">&times;</button>
+            <div class="video-container">
+                <iframe id="videoFrame" src="" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+    
+    <script src="dashboard.js"></script>
+</body>
+</html>

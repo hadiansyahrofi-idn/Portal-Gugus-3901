@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal KKG 3901 Leuwisadeng</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glass-container">
+        <!-- Bagian Header -->
+        <header class="glass-header">
+            <img src="logo.png" alt="Logo Kabupaten Bogor" class="logo">
+            <div class="title-wrapper">
+                <h1>Portal KKG 3901</h1>
+                <p>Kecamatan Leuwisadeng, Kabupaten Bogor</p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Bagian Login & Tautan -->
+            <section class="glass-card">
+                <h2>Login Portal</h2>
+                <form id="loginForm">
+                    <div class="input-group">
+                        <label for="nip">NIP / NIK</label>
+                        <input type="text" id="nip" placeholder="Masukkan NIP atau NIK" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="npsnLogin">NPSN</label>
+                        <input type="text" id="npsnLogin" placeholder="Masukkan NPSN Sekolah" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Masuk</button>
+                </form>
+                
+                <div class="link-container">
+                    <!-- Ganti '#' dengan link Google Form yang sebenarnya -->
+                    <a href="formulir.html" class="glass-link" style="margin-bottom: 10px;">
+                        Isi Data GTK Gugus 3901 Leuwisadeng
+                    </a>
+                    <!-- Tautan Laman Admin Baru -->
+                    <a href="#" onclick="bukaLoginAdmin(event)" class="glass-link" style="background: rgba(231, 76, 60, 0.2); color: #c0392b; font-size: 12px;">
+                        🔒 Akses Panel Admin
+                    </a>
+                </div>
+            </section>
+
+            <!-- Bagian Pencarian Data GTK -->
+            <section class="glass-card">
+                <h2>Cek Data Sekolah</h2>
+                <form id="searchForm">
+                    <div class="input-group">
+                        <label for="npsnSearch">Cari berdasarkan NPSN</label>
+                        <input type="text" id="npsnSearch" placeholder="Ketik NPSN (contoh: 20212345)" required>
+                    </div>
+                    <button type="submit" class="btn-secondary">Cari Data GTK</button>
+                </form>
+
+                <!-- Tempat Hasil Pencarian Ditampilkan -->
+                <div id="searchResults" class="results-container hidden">
+                    <!-- Data dari Javascript akan masuk ke sini -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- MODAL LOGIN ADMIN (Khusus di Index) -->
+    <div id="adminLoginModal" class="modal-overlay hidden">
+        <div class="glass-card" style="width: 90%; max-width: 350px; flex: none; background: white; padding: 40px; text-align: center; border-radius: 15px; position: relative;">
+            <!-- Tombol Close/Tutup -->
+            <button onclick="tutupLoginAdmin()" style="position:absolute; top:15px; right:15px; background:none; border:none; font-size:20px; cursor:pointer; color:#e74c3c;">&times;</button>
+            
+            <h2 style="color: #c0392b; margin-bottom: 5px;"><i class="fas fa-lock"></i> Login Admin</h2>
+            <p style="font-size: 12px; margin-bottom: 20px; color: #7f8c8d;">Masukkan kredensial pengurus KKG</p>
+            <input type="text" id="adminUser" placeholder="Username" class="glass-select" style="margin-bottom: 15px; width: 100%;">
+            <input type="password" id="adminPass" placeholder="Password" class="glass-select" style="margin-bottom: 20px; width: 100%;">
+            <button onclick="loginAdmin()" class="btn-primary" style="background: #c0392b;">Masuk Panel</button>
+            <p id="adminError" style="color: red; font-size: 12px; margin-top: 10px;"></p>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

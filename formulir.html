@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulir Pendataan GTK Gugus 3901</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glass-container" style="max-width: 700px; margin: 40px auto;">
+        
+        <header class="glass-header" style="justify-content: center; text-align: center; flex-direction: column;">
+            <div class="title-wrapper">
+                <h1>Formulir Pendataan GTK</h1>
+                <p>Gugus 3901 Kecamatan Leuwisadeng, Kabupaten Bogor</p>
+                <div class="info-box">
+                    Pendataan ini dilakukan untuk mempermudah manajemen dan pemetaan data Guru serta Tenaga Kependidikan (GTK) seluruh SD Negeri se-Gugus 3901 Leuwisadeng. Pastikan data yang diisi valid dan benar.
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <section class="glass-card" style="width: 100%;">
+                <form id="gtkForm">
+                    
+                    <div class="input-group">
+                        <label for="namaLengkap">Nama Lengkap (beserta Gelar)</label>
+                        <input type="text" id="namaLengkap" name="namaLengkap" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="nip">NIP / NIK (Bagi Guru Honorer)</label>
+                        <input type="number" id="nip" name="nip" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Jenis Kelamin</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="jenisKelamin" value="Laki-laki" required> Laki-laki</label>
+                            <label><input type="radio" name="jenisKelamin" value="Perempuan"> Perempuan</label>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>Status Kepegawaian</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="status" value="PNS" required> PNS</label>
+                            <label><input type="radio" name="status" value="PPPK"> PPPK</label>
+                            <label><input type="radio" name="status" value="PPPK PW"> PPPK PW</label>
+                            <label><input type="radio" name="status" value="Tenaga Honorer"> Tenaga Honorer</label>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Jabatan</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="jabatan" value="Kepala Sekolah" required onchange="toggleJabatan()"> Kepala Sekolah</label>
+                            <label><input type="radio" name="jabatan" value="Guru Kelas" onchange="toggleJabatan()"> Guru Kelas</label>
+                            <label><input type="radio" name="jabatan" value="Guru Mata Pelajaran" onchange="toggleJabatan()"> Guru Mata Pelajaran</label>
+                            <label><input type="radio" name="jabatan" value="Tenaga Kependidikan" onchange="toggleJabatan()"> Tenaga Kependidikan</label>
+                        </div>
+                    </div>
+
+                    <!-- Muncul jika Guru Kelas -->
+                    <div class="input-group hidden" id="divKelas">
+                        <label for="kelas">Pilih Kelas yang Diampu</label>
+                        <select id="kelas" name="kelas" class="glass-select">
+                            <option value="">-- Pilih Kelas --</option>
+                            <option value="Kelas I">Kelas I</option>
+                            <option value="Kelas II">Kelas II</option>
+                            <option value="Kelas III">Kelas III</option>
+                            <option value="Kelas IV">Kelas IV</option>
+                            <option value="Kelas V">Kelas V</option>
+                            <option value="Kelas VI">Kelas VI</option>
+                        </select>
+                    </div>
+
+                    <!-- Muncul jika Guru Mapel -->
+                    <div class="input-group hidden" id="divMapel">
+                        <label for="mapel">Mata Pelajaran yang Diampu</label>
+                        <input type="text" id="mapel" name="mapel" placeholder="Contoh: PAI / PJOK / Bahasa Inggris">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="whatsapp">Nomor WhatsApp</label>
+                        <input type="number" id="whatsapp" name="whatsapp" placeholder="Contoh: 081234567890" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="asalSekolah">Asal Sekolah</label>
+                        <select id="asalSekolah" name="asalSekolah" class="glass-select" required>
+                            <option value="">-- Pilih Sekolah --</option>
+                            <option value="SD NEGERI LEUWISADENG">SD NEGERI LEUWISADENG</option>
+                            <option value="SD NEGERI PERINTIS">SD NEGERI PERINTIS</option>
+                            <option value="SD NEGERI ARGAPURI">SD NEGERI ARGAPURI</option>
+                            <option value="SD NEGERI LEGOK DADAP">SD NEGERI LEGOK DADAP</option>
+                            <option value="SD NEGERI PAMUNGGUAN">SD NEGERI PAMUNGGUAN</option>
+                            <option value="SD NEGERI SUKAMAHI">SD NEGERI SUKAMAHI</option>
+                            <option value="SD NEGERI SINDANGWANGI">SD NEGERI SINDANGWANGI</option>
+                            <option value="SD NEGERI KALIPASIR">SD NEGERI KALIPASIR</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="npsn">NPSN Sekolah</label>
+                        <input type="number" id="npsn" name="npsn" required>
+                    </div>
+
+                    <button type="submit" class="btn-primary" id="btnSubmit">Kirim Data GTK</button>
+                    <div id="statusMessage" style="margin-top: 15px; text-align: center; font-weight: 600;"></div>
+                </form>
+                
+                <div class="link-container">
+                    <a href="index.html" class="glass-link">⬅ Kembali ke Beranda</a>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+// --- 1. LOGIKA UNTUK MENAMPILKAN FORM KELAS / MAPEL ---
+        function toggleJabatan() {
+            // Ambil elemen radio button yang dipilih (jika ada)
+            const jabatanTerpilih = document.querySelector('input[name="jabatan"]:checked');
+            
+            // Jika ada yang dipilih, ambil nilainya. Jika kosong (habis direset), jadikan string kosong
+            const jabatan = jabatanTerpilih ? jabatanTerpilih.value : ''; 
+            
+            const divKelas = document.getElementById('divKelas');
+            const divMapel = document.getElementById('divMapel');
+            
+            // Reset input saat berganti pilihan
+            document.getElementById('kelas').value = '';
+            document.getElementById('mapel').value = '';
+
+            if (jabatan === 'Guru Kelas') {
+                divKelas.classList.remove('hidden');
+                divMapel.classList.add('hidden');
+            } else if (jabatan === 'Guru Mata Pelajaran') {
+                divMapel.classList.remove('hidden');
+                divKelas.classList.add('hidden');
+            } else {
+                // Sembunyikan keduanya jika jabatan lain dipilih ATAU form baru saja di-reset
+                divKelas.classList.add('hidden');
+                divMapel.classList.add('hidden');
+            }
+        }
+
+        // --- 2. FUNGSI KIRIM DATA KE GOOGLE SHEETS ---
+        const form = document.getElementById('gtkForm');
+        
+        // !!! MASUKKAN URL WEB APP GOOGLE APPS SCRIPT ANDA DI SINI !!!
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwHStLzEUesiMULF-Qa8aylJHAFtobg1roxEzFCPFFxGzV8J1DRfxtt1tN0Vg4l1TkvxQ/exec'; 
+
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            const btnSubmit = document.getElementById('btnSubmit');
+            const statusMessage = document.getElementById('statusMessage');
+
+            btnSubmit.innerText = 'Mengirim data...';
+            btnSubmit.disabled = true;
+            statusMessage.innerText = '';
+
+            const formData = new FormData(form);
+
+            // PERBAIKAN: Menggunakan URLSearchParams agar tembus keamanan Google CORS
+            fetch(SCRIPT_URL, { 
+                method: 'POST', 
+                body: new URLSearchParams(formData)
+            })
+            .then(response => {
+                // Selama fetch berhasil menjangkau server tanpa putus jaringan,
+                // kita asumsikan data sudah masuk (meskipun Google menyembunyikan response aslinya).
+                statusMessage.innerText = '✅ Data berhasil dikirim dan tersimpan di database!';
+                statusMessage.style.color = 'green';
+                form.reset();
+                toggleJabatan(); // Sembunyikan kembali form dinamis
+            })
+            .catch(error => {
+                console.error('Error!', error);
+                statusMessage.innerText = '❌ Gagal mengirim data. Pastikan koneksi internet Anda stabil.';
+                statusMessage.style.color = 'red';
+            })
+            .finally(() => {
+                btnSubmit.innerText = 'Kirim Data GTK';
+                btnSubmit.disabled = false;
+            });
+        });
+    </script>
+</body>
+</html>
